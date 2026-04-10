@@ -3,213 +3,80 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Санжар & Малика</title>
 
 <style>
 body {
     margin:0;
-    font-family: 'Segoe UI', sans-serif;
-    background:#000;
+    font-family:Arial;
     color:white;
-    overflow-x:hidden;
 }
 
-/* старт экран */
-.start {
-    position:fixed;
-    width:100%;
-    height:100%;
-    background:black;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    flex-direction:column;
-    z-index:999;
-}
-
-.start h1 {
-    font-size:36px;
-}
-
-.start button {
-    padding:15px 30px;
-    font-size:18px;
-    border:none;
-    background:white;
-    cursor:pointer;
-    margin-top:20px;
-}
-
-/* музыка */
-#musicBtn {
-    position:fixed;
-    top:20px;
-    right:20px;
-    z-index:1000;
-    padding:10px 15px;
-    border:none;
-    background:white;
-    cursor:pointer;
-}
-
-.hidden { display:none; }
-
-/* анимации */
-.fade {
-    opacity:0;
-    transform:translateY(40px);
-    transition:1s;
-}
-
-.fade.show {
-    opacity:1;
-    transform:translateY(0);
-}
-
-/* секции */
-.section {
-    padding:80px 20px;
-    text-align:center;
-}
-
-/* 🔥 ВОТ ТУТ ТВОЁ ФОТО */
+/* фото */
 .hero {
     height:100vh;
     background:
     linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
-    url('IMG_5683.png') center/cover;
+    url('IMG_5683.png') center/cover no-repeat;
     display:flex;
-    flex-direction:column;
     justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
 }
 
-/* кнопки */
-.btn {
-    background:white;
+/* секции */
+.section {
+    padding:60px 20px;
+    text-align:center;
     color:black;
-    padding:15px 25px;
-    text-decoration:none;
-    display:inline-block;
-    margin-top:20px;
-    border-radius:30px;
+    background:white;
 }
 
-/* таймер */
-.timer {
-    font-size:22px;
+.btn {
+    display:inline-block;
+    padding:15px 25px;
+    background:black;
+    color:white;
     margin-top:20px;
+    text-decoration:none;
 }
 </style>
 </head>
 
 <body>
 
-<div class="start" id="start">
-    <h1>Санжар & Малика</h1>
-    <button onclick="startSite()">Ашу</button>
-</div>
-
-<button id="musicBtn" onclick="toggleMusic()">🔇 Музыка</button>
-
-<audio id="music" loop>
-    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_5f7b8f2c3b.mp3">
-</audio>
-
-<div id="content" class="hidden">
-
-<div class="hero section fade">
+<div class="hero">
     <h1>Санжар & Малика</h1>
     <h2>26 маусым 2026 • 16:00</h2>
-    <div class="timer" id="timer"></div>
 </div>
 
-<div class="section fade">
+<div class="section">
     <h2>Құрметті қонақтар!</h2>
-    <p>Сіздерді біздің үйлену тойымыздың қадірлі қонағы болуға шақырамыз</p>
+    <p>Сіздерді тойымызға шақырамыз</p>
 </div>
 
-<div class="section fade">
-    <h2>Өтетін орны</h2>
-    <p>Астана қаласы<br>Aisara Hall</p>
+<div class="section">
+    <h2>Мекенжай</h2>
+    <p>Астана • Aisara Hall</p>
 
-    <a href="https://2gis.kz/astana/geo/70000001090142875/71.347828,51.145744"
-       target="_blank"
-       class="btn">
-       2GIS карта ашу
+    <a class="btn" 
+    href="https://2gis.kz/astana/geo/70000001090142875/71.347828,51.145744" 
+    target="_blank">
+    Карта ашу
     </a>
 </div>
 
-<div class="section fade">
-    <h2>Той иелері</h2>
-    <p>Файзулла & Айгуль</p>
-</div>
-
-<div class="section fade">
+<div class="section">
     <h2>Келуіңізді растаңыз</h2>
 
     <iframe 
     src="https://docs.google.com/forms/d/e/1FAIpQLSfQEK92qjMpnzdvrJXdIg2GWhYrxRIy2244cLbutzXVrMObBg/viewform?embedded=true" 
     width="100%" 
-    height="600" 
-    frameborder="0">
+    height="500">
     </iframe>
 
 </div>
-
-</div>
-
-<script>
-
-let isPlaying = false;
-const music = document.getElementById("music");
-
-function startSite() {
-    document.getElementById("start").style.display = "none";
-    document.getElementById("content").classList.remove("hidden");
-
-    music.play();
-    isPlaying = true;
-    document.getElementById("musicBtn").innerText = "🔊 Музыка";
-
-    showAnimations();
-}
-
-function toggleMusic() {
-    if (isPlaying) {
-        music.pause();
-        document.getElementById("musicBtn").innerText = "🔇 Музыка";
-    } else {
-        music.play();
-        document.getElementById("musicBtn").innerText = "🔊 Музыка";
-    }
-    isPlaying = !isPlaying;
-}
-
-function showAnimations() {
-    const items = document.querySelectorAll(".fade");
-    items.forEach((el, i) => {
-        setTimeout(() => {
-            el.classList.add("show");
-        }, i * 300);
-    });
-}
-
-const weddingDate = new Date("2026-06-26T16:00:00").getTime();
-
-setInterval(() => {
-    const now = new Date().getTime();
-    const diff = weddingDate - now;
-
-    const d = Math.floor(diff / (1000*60*60*24));
-    const h = Math.floor((diff/(1000*60*60))%24);
-    const m = Math.floor((diff/(1000*60))%60);
-
-    document.getElementById("timer").innerHTML =
-        d+" күн "+h+" сағ "+m+" мин";
-}, 1000);
-
-</script>
 
 </body>
 </html>
