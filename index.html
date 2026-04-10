@@ -41,7 +41,7 @@ body {
     margin-top:20px;
 }
 
-/* музыка кнопка */
+/* музыка */
 #musicBtn {
     position:fixed;
     top:20px;
@@ -53,7 +53,6 @@ body {
     cursor:pointer;
 }
 
-/* скрытие */
 .hidden { display:none; }
 
 /* анимации */
@@ -74,9 +73,12 @@ body {
     text-align:center;
 }
 
+/* 🔥 ВОТ ТУТ ТВОЁ ФОТО */
 .hero {
     height:100vh;
-    background:url('https://images.unsplash.com/photo-1519741497674-611481863552') center/cover;
+    background:
+    linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+    url('IMG_5683.png') center/cover;
     display:flex;
     flex-direction:column;
     justify-content:center;
@@ -103,20 +105,17 @@ body {
 
 <body>
 
-<!-- старт -->
 <div class="start" id="start">
     <h1>Санжар & Малика</h1>
     <button onclick="startSite()">Ашу</button>
 </div>
 
-<!-- музыка -->
 <button id="musicBtn" onclick="toggleMusic()">🔇 Музыка</button>
 
 <audio id="music" loop>
     <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_5f7b8f2c3b.mp3">
 </audio>
 
-<!-- контент -->
 <div id="content" class="hidden">
 
 <div class="hero section fade">
@@ -162,8 +161,8 @@ body {
 
 <script>
 
-// запуск сайта
 let isPlaying = false;
+const music = document.getElementById("music");
 
 function startSite() {
     document.getElementById("start").style.display = "none";
@@ -176,9 +175,6 @@ function startSite() {
     showAnimations();
 }
 
-// музыка
-const music = document.getElementById("music");
-
 function toggleMusic() {
     if (isPlaying) {
         music.pause();
@@ -190,7 +186,6 @@ function toggleMusic() {
     isPlaying = !isPlaying;
 }
 
-// анимации
 function showAnimations() {
     const items = document.querySelectorAll(".fade");
     items.forEach((el, i) => {
@@ -200,7 +195,6 @@ function showAnimations() {
     });
 }
 
-// таймер
 const weddingDate = new Date("2026-06-26T16:00:00").getTime();
 
 setInterval(() => {
