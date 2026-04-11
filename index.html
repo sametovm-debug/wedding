@@ -1,97 +1,114 @@
 <!DOCTYPE html>
-<html lang="kk">
+<html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Свадьба</title>
 
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
 
-  <title>Санжар & Малика</title>
+<style>
+body {
+  margin: 0;
+  font-family: 'Montserrat', sans-serif;
+  background: #fff;
+  color: #333;
+  scroll-behavior: smooth;
+}
 
-  <style>
-    body {
-      margin: 0;
-      font-family: 'Montserrat', sans-serif;
-      background: #000;
-      color: white;
-      text-align: center;
-    }
+.section {
+  padding: 80px 20px;
+  text-align: center;
+}
 
-    h1, h2 {
-      font-family: 'Playfair Display', serif;
-    }
+.hero {
+  height: 100vh;
+  background: url('https://images.unsplash.com/photo-1522673607200-164d1b6ce486') center/cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+}
 
-    .hero {
-      height: 100vh;
-      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.8)),
-                  url("IMG_5683.png") center/cover no-repeat;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-    }
+.hero h1 {
+  font-family: 'Playfair Display';
+  font-size: 60px;
+}
 
-    .hero h1 {
-      font-size: 42px;
-      margin: 0;
-    }
+.fade {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: 1s;
+}
 
-    .hero p {
-      margin-top: 10px;
-      font-size: 18px;
-      opacity: 0.8;
-    }
+.fade.show {
+  opacity: 1;
+  transform: translateY(0);
+}
 
-    .section {
-      padding: 60px 20px;
-    }
+.timer {
+  font-size: 30px;
+  margin-top: 20px;
+}
 
-    .card {
-      background: white;
-      color: black;
-      border-radius: 20px;
-      padding: 25px;
-      max-width: 500px;
-      margin: auto;
-    }
-
-    button {
-      margin-top: 20px;
-      padding: 15px 25px;
-      border: none;
-      border-radius: 30px;
-      background: black;
-      color: white;
-      font-size: 16px;
-    }
-  </style>
+button {
+  padding: 12px 25px;
+  border: none;
+  background: black;
+  color: white;
+  cursor: pointer;
+}
+</style>
 </head>
 
 <body>
 
-  <!-- экран с фото -->
-  <div class="hero">
-    <h1>Санжар & Малика</h1>
-    <p>26 маусым 2026 • 16:00</p>
-  </div>
+<div class="hero">
+  <h1>Мадияр & Алина</h1>
+</div>
 
-  <!-- приглашение -->
-  <div class="section">
-    <h2>Құрметті қонақтар!</h2>
-    <p>Сіздерді біздің үйлену тойымызға шақырамыз</p>
-  </div>
+<div class="section fade">
+  <h2>До свадьбы осталось</h2>
+  <div id="timer" class="timer"></div>
+</div>
 
-  <!-- место -->
-  <div class="section">
-    <div class="card">
-      <h2>Мекенжай</h2>
-      <p>Астана • Aisara Hall</p>
+<div class="section fade">
+  <h2>Программа</h2>
+  <p>17:00 — Сбор гостей</p>
+  <p>18:00 — Церемония</p>
+  <p>19:00 — Банкет</p>
+</div>
 
-      <a href="https://2gis.kz/astana/geo/70000001090142875/71.347828,51.145744" target="_blank">
-        <button>Карта ашу</button>
-      </a>
-    </div>
-  </div>
+<div class="section fade">
+  <h2>Подтвердите участие</h2>
+  <input placeholder="Ваше имя"><br><br>
+  <button>Отправить</button>
+</div>
+
+<script>
+// Таймер
+const weddingDate = new Date("2026-06-01");
+
+setInterval(() => {
+  const now = new Date();
+  const diff = weddingDate - now;
+
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  document.getElementById("timer").innerText = days + " дней";
+}, 1000);
+
+// Анимация при скролле
+const fades = document.querySelectorAll('.fade');
+
+window.addEventListener('scroll', () => {
+  fades.forEach(el => {
+    const top = el.getBoundingClientRect().top;
+    if (top < window.innerHeight - 100) {
+      el.classList.add('show');
+    }
+  });
+});
+</script>
 
 </body>
 </html>
